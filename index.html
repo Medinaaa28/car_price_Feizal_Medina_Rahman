@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>car_price_Feizal_Medina_Rahman</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            color: #0f172a;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .main-title {
+            text-align: center;
+            padding: 30px 24px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+        }
+
+        .main-title h1 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .main-title p {
+            font-size: 16px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+            background: white;
+            color: #0f172a;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #2563eb;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 14px;
+            background: #4f46e5;
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: scale(0.99);
+        }
+
+        .result-card {
+            text-align: center;
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            margin-top: 25px;
+        }
+
+        .result-card h2 {
+            color: #1e3a8a;
+            font-weight: 800;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .price-box {
+            font-size: 44px;
+            font-weight: 900;
+            color: #111827;
+            background: linear-gradient(135deg, #fde68a, #facc15);
+            padding: 24px;
+            border-radius: 18px;
+            margin: 18px auto;
+            max-width: 360px;
+            border: 2px solid #eab308;
+            word-break: break-word;
+        }
+
+        .result-text {
+            color: #0f172a;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .footer-box {
+            text-align: center;
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 18px;
+            background: #dbeafe;
+            color: #0f172a;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .footer-box p {
+            margin: 8px 0;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                padding: 22px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .main-title h1 {
+                font-size: 30px;
+            }
+
+            .price-box {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 14px;
+            }
+
+            .main-title {
+                padding: 24px 16px;
+                border-radius: 18px;
+            }
+
+            .main-title h1 {
+                font-size: 24px;
+            }
+
+            .main-title p {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 18px;
+                border-radius: 16px;
+            }
+
+            .card h2 {
+                font-size: 19px;
+            }
+
+            input, select {
+                font-size: 14px;
+                padding: 11px;
+            }
+
+            button {
+                font-size: 15px;
+                padding: 14px;
+                border-radius: 12px;
+            }
+
+            .result-card {
+                padding: 20px;
+                border-radius: 18px;
+            }
+
+            .result-card h2 {
+                font-size: 20px;
+            }
+
+            .price-box {
+                font-size: 32px;
+                padding: 18px;
+                max-width: 100%;
+            }
+
+            .result-text {
+                font-size: 15px;
+            }
+
+            .table-card {
+                padding: 18px;
+                border-radius: 18px;
+            }
+
+            .table-card h2 {
+                font-size: 19px;
+            }
+
+            th, td {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .footer-box {
+                padding: 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-title h1 {
+                font-size: 21px;
+            }
+
+            .price-box {
+                font-size: 28px;
+            }
+
+            .card h2,
+            .table-card h2,
+            .result-card h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="main-title">
+            <h1>car_price_Feizal_Medina_Rahman</h1>
+            <p>Aplikasi prediksi harga mobil berdasarkan spesifikasi kendaraan menggunakan Linear Regression</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Input Spesifikasi Utama</h2>
+
+                <label for="vehicle_type">Vehicle Type</label>
+                <select id="vehicle_type">
+                    <option value="Passenger">Passenger</option>
+                    <option value="Car">Car</option>
+                </select>
+
+                <label for="engine_size">Engine Size</label>
+                <input type="number" id="engine_size" value="2.5" step="0.1">
+
+                <label for="horsepower">Horsepower</label>
+                <input type="number" id="horsepower" value="180">
+
+                <label for="wheelbase">Wheelbase</label>
+                <input type="number" id="wheelbase" value="105" step="0.1">
+
+                <label for="width">Width</label>
+                <input type="number" id="width" value="70" step="0.1">
+            </div>
+
+            <div class="card">
+                <h2>Input Ukuran dan Performa</h2>
+
+                <label for="length">Length</label>
+                <input type="number" id="length" value="185" step="0.1">
+
+                <label for="curb_weight">Curb Weight</label>
+                <input type="number" id="curb_weight" value="3.2" step="0.1">
+
+                <label for="fuel_capacity">Fuel Capacity</label>
+                <input type="number" id="fuel_capacity" value="16" step="0.1">
+
+                <label for="fuel_efficiency">Fuel Efficiency</label>
+                <input type="number" id="fuel_efficiency" value="26">
+
+                <label for="power_perf_factor">Power Performance Factor</label>
+                <input type="number" id="power_perf_factor" value="75" step="0.1">
+            </div>
+        </div>
+
+        <button onclick="predictPrice()">Hitung Harga Mobil</button>
+
+        <div class="result-card" id="result">
+            <h2>Perkiraan Harga Mobil</h2>
+            <div class="price-box">-</div>
+            <p class="result-text">Masukkan spesifikasi mobil, lalu klik tombol prediksi.</p>
+        </div>
+
+        <div class="table-card">
+            <h2>Spesifikasi yang Digunakan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variabel</th>
+                        <th>Nilai</th>
+                    </tr>
+                </thead>
+                <tbody id="spec-table">
+                    <tr>
+                        <td colspan="2">Belum ada prediksi.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-box">
+            <p>Sistem ini dibuat oleh:</p>
+            <p>Nama: FEIZAL MEDINA RAHMAN</p>
+            <p>NPM: 237006122</p>
+            <p>Nama Aplikasi: car_price_Feizal_Medina_Rahman</p>
+            <p>Dataset: Car_sales.xlsx</p>
+            <p>Model: Linear Regression</p>
+        </div>
+    </div>
+
+    <script>
+        async function predictPrice() {
+            const data = {
+                vehicle_type: document.getElementById("vehicle_type").value,
+                engine_size: document.getElementById("engine_size").value,
+                horsepower: document.getElementById("horsepower").value,
+                wheelbase: document.getElementById("wheelbase").value,
+                width: document.getElementById("width").value,
+                length: document.getElementById("length").value,
+                curb_weight: document.getElementById("curb_weight").value,
+                fuel_capacity: document.getElementById("fuel_capacity").value,
+                fuel_efficiency: document.getElementById("fuel_efficiency").value,
+                power_perf_factor: document.getElementById("power_perf_factor").value
+            };
+
+            document.getElementById("result").innerHTML = `
+                <h2>Memproses Prediksi...</h2>
+                <div class="price-box">Loading</div>
+                <p class="result-text">Mohon tunggu sebentar.</p>
+            `;
+
+            try {
+                const response = await fetch("/api/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Terjadi kesalahan.");
+                }
+
+                document.getElementById("result").innerHTML = `
+                    <h2>Perkiraan Harga Mobil</h2>
+                    <div class="price-box">${result.prediction_text}</div>
+                    <p class="result-text">${result.description}</p>
+                `;
+
+                const tableRows = `
+                    <tr><td>Vehicle Type</td><td>${data.vehicle_type}</td></tr>
+                    <tr><td>Engine Size</td><td>${data.engine_size}</td></tr>
+                    <tr><td>Horsepower</td><td>${data.horsepower}</td></tr>
+                    <tr><td>Wheelbase</td><td>${data.wheelbase}</td></tr>
+                    <tr><td>Width</td><td>${data.width}</td></tr>
+                    <tr><td>Length</td><td>${data.length}</td></tr>
+                    <tr><td>Curb Weight</td><td>${data.curb_weight}</td></tr>
+                    <tr><td>Fuel Capacity</td><td>${data.fuel_capacity}</td></tr>
+                    <tr><td>Fuel Efficiency</td><td>${data.fuel_efficiency}</td></tr>
+                    <tr><td>Power Performance Factor</td><td>${data.power_perf_factor}</td></tr>
+                `;
+
+                document.getElementById("spec-table").innerHTML = tableRows;
+
+                document.getElementById("result").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            } catch (error) {
+                document.getElementById("result").innerHTML = `
+                    <h2>Terjadi Error</h2>
+                    <div class="price-box">Error</div>
+                    <p class="result-text">${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
